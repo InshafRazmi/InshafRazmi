@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Inshaf Razmi — Building useful software.</title>
+  <desc id="desc">A minimal portfolio banner for a full-stack developer and founder, with a blue and mint geometric mark.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111B27"/>
+      <stop offset="1" stop-color="#0D1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="952" y1="72" x2="1112" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="18" fill="url(#background)" stroke="#263344"/>
+  <path d="M56 57H80" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/>
+  <text x="96" y="64" fill="#A6B6C9" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="3">INSHAF RAZMI</text>
+  <text x="54" y="148" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="650" letter-spacing="-2">Building useful software.</text>
+  <text x="56" y="211" fill="#91A3B8" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="17" letter-spacing="2">FULL-STACK DEVELOPER / FOUNDER</text>
+  <path d="M894 56V224" stroke="#263344"/>
+  <rect x="962" y="64" width="136" height="136" rx="24" stroke="#263344"/>
+  <rect x="982" y="84" width="136" height="136" rx="24" fill="#111D29" stroke="url(#accent)" stroke-width="1.5"/>
+  <path d="M1024 132L1006 150L1024 168M1076 132L1094 150L1076 168M1058 124L1042 176" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1095" cy="86" r="5" fill="#6EE7B7"/>
+</svg>
