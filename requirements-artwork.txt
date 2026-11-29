@@ -1,0 +1,2 @@
+# Optional authoring dependency; never installed by the scheduled workflow.
+Pillow==12.3.0

@@ -1,0 +1,81 @@
+name: Living garden
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, profile/living-garden]
+    paths:
+      - README.md
+      - assets/garden/**
+      - scripts/**
+      - tests/**
+      - .github/workflows/living-garden.yml
+  pull_request:
+    paths:
+      - README.md
+      - assets/garden/**
+      - scripts/**
+      - tests/**
+      - .github/workflows/living-garden.yml
+  schedule:
+    # UTC: 05:00, 07:00, 17:00, 19:00 Asia/Colombo; retries 7 and 17 minutes later.
+    - cron: '30,37,47 1,11,13,23 * * *'
+    # Hourly recovery for dropped events, kept away from the crowded top of the hour.
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: living-garden-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check boundaries, assets, and preservation
+        run: python3 -m unittest discover -s tests -v
+
+  select-scene:
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          # Resolve the latest branch head when this job starts, including queued runs.
+          ref: ${{ github.ref_name }}
+      - name: Select scene from the actual current time
+        id: garden
+        run: python3 scripts/select_garden.py >> "$GITHUB_OUTPUT"
+      - name: Commit only a changed scene
+        if: steps.garden.outputs.changed == 'true'
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+          SCENE: ${{ steps.garden.outputs.scene }}
+        run: |
+          set -euo pipefail
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: switch living garden to $SCENE"
+          # A normal push protects concurrent human edits; a rejected push is retried by a later run.
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+      - name: Report selection
+        env:
+          SCENE: ${{ steps.garden.outputs.scene }}
+          CHANGED: ${{ steps.garden.outputs.changed }}
+        run: |
+          printf 'Garden: **%s** (Asia/Colombo). README changed: **%s**.\n' "$SCENE" "$CHANGED" >> "$GITHUB_STEP_SUMMARY"

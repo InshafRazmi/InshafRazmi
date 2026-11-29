@@ -1,0 +1,81 @@
+{
+  "width": 896,
+  "height": 560,
+  "frames": 96,
+  "duration_ms": 11520,
+  "source_sha256": "8926d39cd1abe743ca230aa711fd62a0e8105f86be5a7f71385ba98a3a094fe6",
+  "scenes": {
+    "dawn": {
+      "animated": {
+        "path": "assets/garden/dawn-45056e33abc8.gif",
+        "sha256": "45056e33abc87e3e4997c3c7435044da6cd76cedcc76e096f5eda27464937b10",
+        "bytes": 542525
+      },
+      "static": {
+        "path": "assets/garden/dawn-9bf77cc468cf.png",
+        "sha256": "9bf77cc468cff61259e609786497f1ef3d38c123c844a678db04532a3ae2120c",
+        "bytes": 768770
+      },
+      "effects": [
+        "clouds",
+        "petals",
+        "ripples",
+        "butterflies"
+      ]
+    },
+    "day": {
+      "animated": {
+        "path": "assets/garden/day-dd0ce6b53607.gif",
+        "sha256": "dd0ce6b53607aa61438eec7f5ffb26d51dbe5481eb7bbc2ee2ebd282e59aa516",
+        "bytes": 561657
+      },
+      "static": {
+        "path": "assets/garden/day-c324170e8d79.png",
+        "sha256": "c324170e8d79dcf8cd90ebcc5b9fd7ddf58f9368af874cf2ecd4dd1079e8af43",
+        "bytes": 814979
+      },
+      "effects": [
+        "clouds",
+        "petals",
+        "ripples",
+        "butterflies"
+      ]
+    },
+    "sunset": {
+      "animated": {
+        "path": "assets/garden/sunset-928b9cb29e33.gif",
+        "sha256": "928b9cb29e33a5b09cc4669482ddf38f8e53a5a4442f6ffb4d6b079beaaf7150",
+        "bytes": 536624
+      },
+      "static": {
+        "path": "assets/garden/sunset-b0fb4cc493bc.png",
+        "sha256": "b0fb4cc493bc426405ad8578cabd99bc1d25470c60d7768217d1ee70fdeda7df",
+        "bytes": 763820
+      },
+      "effects": [
+        "clouds",
+        "petals",
+        "ripples",
+        "butterflies"
+      ]
+    },
+    "night": {
+      "animated": {
+        "path": "assets/garden/night-3754a3c33e20.gif",
+        "sha256": "3754a3c33e204c0bc0c83c7b0ef53b40311e31381dac53691f546953c2008a3b",
+        "bytes": 620245
+      },
+      "static": {
+        "path": "assets/garden/night-d519ec70a0ae.png",
+        "sha256": "d519ec70a0aecfa7cc022444fb05d4a442f97730922652ae208fe63034100a64",
+        "bytes": 758334
+      },
+      "effects": [
+        "clouds",
+        "petals",
+        "ripples",
+        "fireflies"
+      ]
+    }
+  }
+}
