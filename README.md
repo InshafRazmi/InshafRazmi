@@ -1,10 +1,10 @@
 <!-- living-garden:start -->
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/garden/dawn-9bf77cc468cf.png" />
-  <img src="./assets/garden/dawn-45056e33abc8.gif" alt="Inshaf Razmi — Full-Stack Developer. A dawn garden with a pond, bridge, and flowering trees." width="100%" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/garden/sunset-b0fb4cc493bc.png" />
+  <img src="./assets/garden/sunset-928b9cb29e33.gif" alt="Inshaf Razmi — Full-Stack Developer. A sunset garden with a pond, bridge, and flowering trees." width="100%" />
 </picture>
 
-<sub>Dawn garden · Asia/Colombo · <a href="./assets/garden/dawn-9bf77cc468cf.png">Static image</a> · <a href="./docs/GARDEN_PREVIEWS.md">All four scenes</a></sub>
+<sub>Sunset garden · Asia/Colombo · <a href="./assets/garden/sunset-b0fb4cc493bc.png">Static image</a> · <a href="./docs/GARDEN_PREVIEWS.md">All four scenes</a></sub>
 <!-- living-garden:end -->
 
 I'm **Inshaf**, a full-stack developer and the founder of **Razar Technologies**, based in Sri Lanka. I build desktop applications and tools that make everyday work and learning simpler.
