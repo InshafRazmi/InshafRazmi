@@ -56,6 +56,8 @@ if a run fails.
   and uses a fixed palette plus transparent delta frames. All scenes have moving
   clouds, drifting petals, and pond ripples; daylight scenes have butterflies and
   night has softly moving fireflies instead.
+  GIF's 256-color palette can introduce subtle gradient banding; the static PNG
+  keeps full color, and the original supplied artwork remains in the repository.
 - The illustration is taken directly from the four quadrants of the provided
   image. The original PNG is retained in `assets/garden/source/four-scenes.png`.
   No generated replacement artwork or external image service is used.
