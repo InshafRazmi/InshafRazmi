@@ -92,8 +92,8 @@ def garden_frame(art, scene, t, title_font, role_font):
     output.paste(moving_art)
     text = ImageDraw.Draw(output)
     text.line((28, 448, 868, 448), fill=(133, 177, 160), width=1)
-    text.text((28, 454), "Inshaf Razmi", font=title_font, fill=(247, 244, 231))
-    text.text((31, 516), "Full-Stack Developer", font=role_font, fill=(208, 225, 215))
+    text.text((28, 449), "Inshaf Razmi", font=title_font, fill=(247, 244, 231))
+    text.text((31, 506), "Full-Stack Developer", font=role_font, fill=(208, 225, 215))
     return output
 
 
@@ -119,7 +119,8 @@ def main():
              (0, h//2, w//2, h), (w//2, h//2, w, h))
     folder = ROOT / "assets/garden"
     folder.mkdir(parents=True, exist_ok=True)
-    title_font, role_font = font(52, True, args.font_dir), font(32, False, args.font_dir)
+    # These remain readable in a 256px README column on a 320px phone viewport.
+    title_font, role_font = font(60, True, args.font_dir), font(40, False, args.font_dir)
     manifest = {"width": WIDTH, "height": HEIGHT, "frames": FRAMES,
                 "duration_ms": FRAMES*FRAME_MS, "source_sha256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
                 "scenes": {}}

@@ -7,14 +7,14 @@
   "scenes": {
     "dawn": {
       "animated": {
-        "path": "assets/garden/dawn-45056e33abc8.gif",
-        "sha256": "45056e33abc87e3e4997c3c7435044da6cd76cedcc76e096f5eda27464937b10",
-        "bytes": 542525
+        "path": "assets/garden/dawn-a68875bcf39d.gif",
+        "sha256": "a68875bcf39dbee30c386ef8dab409cbdd49983692f6ef67902bce7b07cfc909",
+        "bytes": 547753
       },
       "static": {
-        "path": "assets/garden/dawn-9bf77cc468cf.png",
-        "sha256": "9bf77cc468cff61259e609786497f1ef3d38c123c844a678db04532a3ae2120c",
-        "bytes": 768770
+        "path": "assets/garden/dawn-355dc7f2e24d.png",
+        "sha256": "355dc7f2e24df40d5fd7533ac565fdc3e0eaef88570949d0be750da2248b8fb4",
+        "bytes": 771166
       },
       "effects": [
         "clouds",
@@ -25,14 +25,14 @@
     },
     "day": {
       "animated": {
-        "path": "assets/garden/day-dd0ce6b53607.gif",
-        "sha256": "dd0ce6b53607aa61438eec7f5ffb26d51dbe5481eb7bbc2ee2ebd282e59aa516",
-        "bytes": 561657
+        "path": "assets/garden/day-ba00c88b2a69.gif",
+        "sha256": "ba00c88b2a69861a9445098d690cc88c51ba4c63268edad16285bc4955730c11",
+        "bytes": 558434
       },
       "static": {
-        "path": "assets/garden/day-c324170e8d79.png",
-        "sha256": "c324170e8d79dcf8cd90ebcc5b9fd7ddf58f9368af874cf2ecd4dd1079e8af43",
-        "bytes": 814979
+        "path": "assets/garden/day-1ccb362eaef9.png",
+        "sha256": "1ccb362eaef906aaad0f520d4298813ddc71fd7978421df2473621155f2c7598",
+        "bytes": 817380
       },
       "effects": [
         "clouds",
@@ -43,14 +43,14 @@
     },
     "sunset": {
       "animated": {
-        "path": "assets/garden/sunset-928b9cb29e33.gif",
-        "sha256": "928b9cb29e33a5b09cc4669482ddf38f8e53a5a4442f6ffb4d6b079beaaf7150",
-        "bytes": 536624
+        "path": "assets/garden/sunset-fd5f3b5eabb5.gif",
+        "sha256": "fd5f3b5eabb5a16ebd4ce16511f37ff77f0215e028d3daac0aa35c1c7099f76f",
+        "bytes": 537191
       },
       "static": {
-        "path": "assets/garden/sunset-b0fb4cc493bc.png",
-        "sha256": "b0fb4cc493bc426405ad8578cabd99bc1d25470c60d7768217d1ee70fdeda7df",
-        "bytes": 763820
+        "path": "assets/garden/sunset-8531d5fb35e8.png",
+        "sha256": "8531d5fb35e8edda0bb1090f0ec0f8bb7a7bb816ce89e016c70036c013baf6cb",
+        "bytes": 766089
       },
       "effects": [
         "clouds",
@@ -61,14 +61,14 @@
     },
     "night": {
       "animated": {
-        "path": "assets/garden/night-3754a3c33e20.gif",
-        "sha256": "3754a3c33e204c0bc0c83c7b0ef53b40311e31381dac53691f546953c2008a3b",
-        "bytes": 620245
+        "path": "assets/garden/night-d27de207ef83.gif",
+        "sha256": "d27de207ef8357807f614fec99a028dffde0a537705d611aafa137d22b34cfb2",
+        "bytes": 620911
       },
       "static": {
-        "path": "assets/garden/night-d519ec70a0ae.png",
-        "sha256": "d519ec70a0aecfa7cc022444fb05d4a442f97730922652ae208fe63034100a64",
-        "bytes": 758334
+        "path": "assets/garden/night-6482d8ca5b32.png",
+        "sha256": "6482d8ca5b32fb3592daf401264998de35b4efb7bdb4753ec8b04ad54bdbc7a5",
+        "bytes": 760521
       },
       "effects": [
         "clouds",

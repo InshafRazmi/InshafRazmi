@@ -60,8 +60,8 @@ if a run fails.
   image. The original PNG is retained in `assets/garden/source/four-scenes.png`.
   No generated replacement artwork or external image service is used.
 - The name and role occupy a separate stationary, high-contrast strip. Artwork
-  motion never touches that strip. At a 320-pixel banner width, the title is about
-  18.6 pixels and the role about 11.4 pixels; the bio and projects remain native
+  motion never touches that strip. Even in a 256-pixel banner column inside a
+  320-pixel phone viewport, the title is about 17.1 pixels and the role about 11.4 pixels; the bio and projects remain native
   readable README text below the artwork.
 - The README uses `<picture>` to request the PNG for
   `prefers-reduced-motion: reduce` and the GIF otherwise. GitHub also offers its

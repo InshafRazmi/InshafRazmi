@@ -72,11 +72,13 @@ try {
   await page('Page.enable');
   const local = url.startsWith('file:');
   const selector = local ? 'main' : 'article.markdown-body, article, .markdown-body';
-  for (const mode of [
+  const modes = [
     { name: 'desktop-motion', width: 1280, height: 1000, mobile: false, motion: 'no-preference' },
     { name: 'desktop-static', width: 1280, height: 1000, mobile: false, motion: 'reduce' },
     { name: 'mobile-motion', width: 390, height: 844, mobile: true, motion: 'no-preference' },
-  ]) {
+    { name: 'mobile-compact', width: 320, height: 844, mobile: true, motion: 'no-preference' },
+  ];
+  for (const mode of modes.filter(item => !process.env.GARDEN_QA_MODE || item.name === process.env.GARDEN_QA_MODE)) {
     await page('Emulation.setDeviceMetricsOverride', { width: mode.width, height: mode.height, deviceScaleFactor: 1, mobile: mode.mobile });
     await page('Emulation.setUserAgentOverride', { userAgent: mode.mobile
       ? 'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36'
@@ -87,11 +89,17 @@ try {
     const until = Date.now() + 20000;
     let ready = false;
     while (Date.now() < until) {
+      // GitHub lazily loads README images. Bring the article into view on phones.
+      await evaluate(`document.querySelector(${JSON.stringify(selector)})?.scrollIntoView({block:'start'})`);
       ready = await evaluate(`Boolean(document.querySelector(${JSON.stringify(selector)}) && [...document.querySelectorAll('picture img')].length && [...document.querySelectorAll('picture img')].every(img => img.complete && img.naturalWidth > 0))`);
       if (ready) break;
       await wait(300);
     }
-    if (!ready) throw new Error(`Images did not load in ${mode.name}`);
+    if (!ready) {
+      console.error(await evaluate(`JSON.stringify({title:document.title,url:location.href,images:[...document.querySelectorAll('picture img')].map(i=>({src:i.currentSrc,loaded:i.complete,width:i.naturalWidth})),text:document.body.innerText.slice(0,900)})`));
+      await screenshot(`${mode.name}-load-failure`);
+      throw new Error(`Images did not load in ${mode.name}`);
+    }
     await wait(500);
     const details = await evaluate(`(() => {
       const article = document.querySelector(${JSON.stringify(selector)});
@@ -129,6 +137,7 @@ try {
     delete details.box;
     delete details.imageBox;
     report.push({mode:mode.name,...details});
+    await writeFile(`${output}/browser-report.json`, JSON.stringify(report, null, 2) + '\n');
     console.log(`${mode.name}: loaded, fits ${details.viewport}px, ${mode.motion === 'reduce' ? 'PNG fallback' : 'GIF animation verified'}`);
   }
   await writeFile(`${output}/browser-report.json`, JSON.stringify(report, null, 2) + '\n');
